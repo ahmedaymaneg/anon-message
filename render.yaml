@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rasael
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATA_REPO
+        value: ahmedaymaneg/anon-message-data
+      - key: DATA_TOKEN
+        sync: false
+      - key: DATA_FILE
+        value: messages.json
