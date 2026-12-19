@@ -1,0 +1,11 @@
+name: keep-awake
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping rasael
+        run: curl -fsS --max-time 60 https://rasael.onrender.com/api/health || true
